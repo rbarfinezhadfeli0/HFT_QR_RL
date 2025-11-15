@@ -1,0 +1,28 @@
+{
+  "repo_source": "/home/user/HFT_QR_RL",
+  "repo_fingerprint": "50f25efd187701b4da8fa61bf780c055b119540c",
+  "files_scanned": 571,
+  "docs_created": 547,
+  "words_estimated": 242227,
+  "bytes_written": 5858304,
+  "errors": [],
+  "generation_timestamp": "2025-11-15T12:49:00Z",
+  "generator_version": "1.0.0",
+  "artifacts_created": [
+    "manifest.json",
+    "index.md",
+    "keywords.md",
+    "comprehensive_book.md",
+    "verification_report.md",
+    "README.md",
+    "generation_summary.json"
+  ],
+  "statistics": {
+    "unique_keywords": 1315,
+    "folders_documented": 116,
+    "text_files_processed": 97,
+    "binary_files_documented": 474,
+    "documentation_size_mb": 5.6,
+    "broken_links": 773
+  }
+}

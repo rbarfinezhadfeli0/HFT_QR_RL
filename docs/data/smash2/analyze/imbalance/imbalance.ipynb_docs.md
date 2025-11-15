@@ -1,0 +1,506 @@
+# File Documentation: imbalance.ipynb
+
+## Metadata
+
+- **Full Path**: `data/smash2/analyze/imbalance/imbalance.ipynb`
+- **File Size**: 18434 bytes
+- **Lines**: 469
+- **Type**: .ipynb
+- **Last Modified**: 2025-11-15T12:42:41.363211
+
+## Original Source
+
+```
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import json\n",
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Fonction pour charger les données JSON\n",
+    "def load_json(file_path):\n",
+    "    with open(file_path, 'r') as file:\n",
+    "        return json.load(file)\n",
+    "\n",
+    "# Charger les fichiers JSON\n",
+    "condition = load_json('/users/eleves-a/2022/janis.aiad/3A/EAP1/HFT_QR_RL/HFT_QR_RL/data/smash2/data/dbn/condition.json')\n",
+    "manifest = load_json('/users/eleves-a/2022/janis.aiad/3A/EAP1/HFT_QR_RL/HFT_QR_RL/data/smash2/data/dbn/manifest.json')\n",
+    "metadata = load_json('/users/eleves-a/2022/janis.aiad/3A/EAP1/HFT_QR_RL/HFT_QR_RL/data/smash2/data/csv/metadata.json')\n",
+    "\n",
+    "# Fonction pour charger les données CSV\n",
+    "def load_csv(stock, date):\n",
+    "    file_path = f'/users/eleves-a/2022/janis.aiad/3A/EAP1/HFT_QR_RL/HFT_QR_RL/data/smash2/data/csv/{stock}/{date}.csv'\n",
+    "    return pd.read_csv(file_path)\n",
+    "\n",
+    "# Spécifier les dates et les stocks\n",
+    "dates = [\"20240624\", \"20240625\", \"20240626\", \"20240627\", \"20240628\", \"20240701\", \"20240702\", \"20240703\", \"20240705\", \"20240708\", \"20240709\", \"20240710\", \"20240711\", \"20240712\", \"20240715\", \"20240716\", \"20240717\", \"20240718\", \"20240719\", \"20240722\", \"20240723\", \"20240724\", \"20240725\", \"20240726\", \"20240729\", \"20240730\", \"20240731\", \"20240801\", \"20240802\", \"20240805\", \"20240806\", \"20240807\", \"20240808\"]\n",
+    "stocks = [\"HL\",\"CGAU\",\"RIOT\",\"ASAI\"]\n",
+    "# Charger les données pour chaque stock et chaque date dans des datasets différents\n",
+    "data_dict = {}\n",
+    "for stock in stocks:\n",
+    "    data_dict[stock] = {}\n",
+    "    for date in dates:\n",
+    "        data_dict[stock][date] = load_csv(stock, date).sample(frac=0.1, random_state=1)\n",
+    "# Concaténer toutes les données\n",
+    "data_list = [data_dict[stock][date] for stock in stocks for date in dates]\n",
+    "data = pd.concat(data_list, ignore_index=True)\n",
+    "\n",
+    "# Filtrer par publisher_id = 39\n",
+    "data = data[data['publisher_id'] == 39]\n",
+    "\n",
+    "# Convertir ts_event en datetime\n",
+    "data['ts_event'] = pd.to_datetime(data['ts_event'], utc=True)\n",
+    "data = data.sort_values(by='ts_event')\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>ts_event</th>\n",
+       "      <th>rtype</th>\n",
+       "      <th>publisher_id</th>\n",
+       "      <th>instrument_id</th>\n",
+       "      <th>action</th>\n",
+       "      <th>side</th>\n",
+       "      <th>depth</th>\n",
+       "      <th>price</th>\n",
+       "      <th>size</th>\n",
+       "      <th>flags</th>\n",
+       "      <th>...</th>\n",
+       "      <th>ask_sz_08</th>\n",
+       "      <th>bid_ct_08</th>\n",
+       "      <th>ask_ct_08</th>\n",
+       "      <th>bid_px_09</th>\n",
+       "      <th>ask_px_09</th>\n",
+       "      <th>bid_sz_09</th>\n",
+       "      <th>ask_sz_09</th>\n",
+       "      <th>bid_ct_09</th>\n",
+       "      <th>ask_ct_09</th>\n",
+       "      <th>symbol</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>1013358</th>\n",
+       "      <td>2024-06-24 13:08:09.783452293+00:00</td>\n",
+       "      <td>10</td>\n",
+       "      <td>39</td>\n",
+       "      <td>1166</td>\n",
+       "      <td>C</td>\n",
+       "      <td>A</td>\n",
+       "      <td>1</td>\n",
+       "      <td>10.11</td>\n",
+       "      <td>100</td>\n",
+       "      <td>130</td>\n",
+       "      <td>...</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>ASAI</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1013528</th>\n",
+       "      <td>2024-06-24 13:08:10.877605504+00:00</td>\n",
+       "      <td>10</td>\n",
+       "      <td>39</td>\n",
+       "      <td>1166</td>\n",
+       "      <td>A</td>\n",
+       "      <td>B</td>\n",
+       "      <td>0</td>\n",
+       "      <td>9.95</td>\n",
+       "      <td>100</td>\n",
+       "      <td>130</td>\n",
+       "      <td>...</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>ASAI</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1011185</th>\n",
+       "      <td>2024-06-24 13:08:10.877953925+00:00</td>\n",
+       "      <td>10</td>\n",
+       "      <td>39</td>\n",
+       "      <td>1166</td>\n",
+       "      <td>A</td>\n",
+       "      <td>B</td>\n",
+       "      <td>1</td>\n",
+       "      <td>9.94</td>\n",
+       "      <td>100</td>\n",
+       "      <td>130</td>\n",
+       "      <td>...</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>ASAI</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1013859</th>\n",
+       "      <td>2024-06-24 13:08:10.879240383+00:00</td>\n",
+       "      <td>10</td>\n",
+       "      <td>39</td>\n",
+       "      <td>1166</td>\n",
+       "      <td>A</td>\n",
+       "      <td>A</td>\n",
+       "      <td>0</td>\n",
+       "      <td>10.07</td>\n",
+       "      <td>100</td>\n",
+       "      <td>130</td>\n",
+       "      <td>...</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>ASAI</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1013137</th>\n",
+       "      <td>2024-06-24 13:08:12.877355668+00:00</td>\n",
+       "      <td>10</td>\n",
+       "      <td>39</td>\n",
+       "      <td>1166</td>\n",
+       "      <td>A</td>\n",
+       "      <td>B</td>\n",
+       "      <td>0</td>\n",
+       "      <td>9.91</td>\n",
+       "      <td>100</td>\n",
+       "      <td>130</td>\n",
+       "      <td>...</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>NaN</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>0</td>\n",
+       "      <td>ASAI</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "<p>5 rows × 73 columns</p>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                                   ts_event  rtype  publisher_id  \\\n",
+       "1013358 2024-06-24 13:08:09.783452293+00:00     10            39   \n",
+       "1013528 2024-06-24 13:08:10.877605504+00:00     10            39   \n",
+       "1011185 2024-06-24 13:08:10.877953925+00:00     10            39   \n",
+       "1013859 2024-06-24 13:08:10.879240383+00:00     10            39   \n",
+       "1013137 2024-06-24 13:08:12.877355668+00:00     10            39   \n",
+       "\n",
+       "         instrument_id action side  depth  price  size  flags  ...  ask_sz_08  \\\n",
+       "1013358           1166      C    A      1  10.11   100    130  ...          0   \n",
+       "1013528           1166      A    B      0   9.95   100    130  ...          0   \n",
+       "1011185           1166      A    B      1   9.94   100    130  ...          0   \n",
+       "1013859           1166      A    A      0  10.07   100    130  ...          0   \n",
+       "1013137           1166      A    B      0   9.91   100    130  ...          0   \n",
+       "\n",
+       "         bid_ct_08  ask_ct_08  bid_px_09  ask_px_09  bid_sz_09  ask_sz_09  \\\n",
+       "1013358          0          0        NaN        NaN          0          0   \n",
+       "1013528          0          0        NaN        NaN          0          0   \n",
+       "1011185          0          0        NaN        NaN          0          0   \n",
+       "1013859          0          0        NaN        NaN          0          0   \n",
+       "1013137          0          0        NaN        NaN          0          0   \n",
+       "\n",
+       "         bid_ct_09  ask_ct_09  symbol  \n",
+       "1013358          0          0    ASAI  \n",
+       "1013528          0          0    ASAI  \n",
+       "1011185          0          0    ASAI  \n",
+       "1013859          0          0    ASAI  \n",
+       "1013137          0          0    ASAI  \n",
+       "\n",
+       "[5 rows x 73 columns]"
+      ]
+     },
+     "execution_count": 16,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "data.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[('HL', 6), ('CGAU', 5), ('RIOT', 5), ('ASAI', 5)]\n"
+     ]
+    }
+   ],
+   "source": [
+    "from scipy.stats import pearsonr\n",
+    "\n",
+    "# Fonction pour calculer la corrélation avec la fonction identité\n",
+    "def calculate_correlation(data, bucket_number):\n",
+    "    data['imbalance_bucket'] = data['imbalance'].apply(lambda x: round(bucket_number * x) if pd.notna(x) else None)\n",
+    "    data = data.dropna(subset=['imbalance_bucket'])\n",
+    "    mean_delta_mid_price = data.groupby('imbalance_bucket')['delta_mid_price'].mean().reset_index()\n",
+    "    correlation, _ = pearsonr(mean_delta_mid_price['imbalance_bucket'], mean_delta_mid_price['delta_mid_price'])\n",
+    "    return correlation\n",
+    "\n",
+    "# Fonction pour tracer et sauvegarder les graphiques pour chaque stock\n",
+    "def plot_and_save_by_stock(data, stock, bucket_number):\n",
+    "    data['imbalance_bucket'] = data['imbalance'].apply(lambda x: round(bucket_number * x) if pd.notna(x) else None)\n",
+    "    data = data.dropna(subset=['imbalance_bucket'])\n",
+    "    mean_delta_mid_price = data.groupby('imbalance_bucket')['delta_mid_price'].mean().reset_index()\n",
+    "    \n",
+    "    plt.figure(figsize=(14, 7))\n",
+    "    plt.plot(mean_delta_mid_price['imbalance_bucket'], mean_delta_mid_price['delta_mid_price'], marker='o', label='Mean Delta Mid Price')\n",
+    "    plt.title(f\"Mean Delta Mid Price in Horizon 10 Trades vs Imbalance Buckets for {stock}\")\n",
+    "    plt.xlabel(f\"Imbalance Buckets (round({bucket_number}*imbalance))\")\n",
+    "    plt.ylabel(\"Mean Delta Mid Price in Horizon 10 Trades\")\n",
+    "    plt.legend()\n",
+    "    plt.savefig(f\"imbalance_plot_{stock}.png\")\n",
+    "    plt.close()\n",
+    "\n",
+    "# Calculer l'imbalance des meilleures offres et demandes\n",
+    "for stock in stocks:\n",
+    "    for date in dates:\n",
+    "        df = data_dict[stock][date]\n",
+    "        df['imbalance'] = (df['bid_sz_00'] - df['ask_sz_00']) / (df['bid_sz_00'] + df['ask_sz_00'])\n",
+    "        df['mid_price'] = (df['bid_px_00'] + df['ask_px_00']) / 2\n",
+    "        df['delta_mid_price'] = df['mid_price'].diff(periods=100)\n",
+    "\n",
+    "# Liste pour stocker les meilleurs bucket_numbers\n",
+    "best_buckets = []\n",
+    "\n",
+    "# Appliquer la fonction pour chaque stock\n",
+    "for stock in stocks:\n",
+    "    stock_data = pd.concat([data_dict[stock][date] for date in dates])\n",
+    "    stock_data = stock_data.dropna(subset=['delta_mid_price'])\n",
+    "    \n",
+    "    if not stock_data.empty:\n",
+    "        best_correlation = -1\n",
+    "        best_bucket_number = 5\n",
+    "        for bucket_number in range(5, 11):\n",
+    "            correlation = calculate_correlation(stock_data, bucket_number)\n",
+    "            if correlation > best_correlation:\n",
+    "                best_correlation = correlation\n",
+    "                best_bucket_number = bucket_number\n",
+    "        best_buckets.append((stock, best_bucket_number))\n",
+    "        plot_and_save_by_stock(stock_data, stock, best_bucket_number)\n",
+    "\n",
+    "# Afficher la liste des meilleurs bucket_numbers\n",
+    "print(best_buckets)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "                                   ts_event  rtype  publisher_id  \\\n",
+      "1013358 2024-06-24 13:08:09.783452293+00:00     10            39   \n",
+      "1013528 2024-06-24 13:08:10.877605504+00:00     10            39   \n",
+      "1011185 2024-06-24 13:08:10.877953925+00:00     10            39   \n",
+      "1013859 2024-06-24 13:08:10.879240383+00:00     10            39   \n",
+      "1013137 2024-06-24 13:08:12.877355668+00:00     10            39   \n",
+      "...                                     ...    ...           ...   \n",
+      "996199  2024-08-08 19:59:59.497580534+00:00     10            39   \n",
+      "1010426 2024-08-08 19:59:59.596968489+00:00     10            39   \n",
+      "1007452 2024-08-08 19:59:59.897619924+00:00     10            39   \n",
+      "1085682 2024-08-08 20:00:00.010915954+00:00     10            39   \n",
+      "1084691 2024-08-08 20:32:01.083716704+00:00     10            39   \n",
+      "\n",
+      "         instrument_id action side  depth  price  size  flags  ...  ask_sz_08  \\\n",
+      "1013358           1166      C    A      1  10.11   100    130  ...          0   \n",
+      "1013528           1166      A    B      0   9.95   100    130  ...          0   \n",
+      "1011185           1166      A    B      1   9.94   100    130  ...          0   \n",
+      "1013859           1166      A    A      0  10.07   100    130  ...          0   \n",
+      "1013137           1166      A    B      0   9.91   100    130  ...          0   \n",
+      "...                ...    ...  ...    ...    ...   ...    ...  ...        ...   \n",
+      "996199           13724      C    B      1   8.28  3800    130  ...          0   \n",
+      "1010426          13724      A    B      1   8.28  1900    130  ...          0   \n",
+      "1007452          13724      C    B      1   8.28  1900    130  ...          0   \n",
+      "1085682           1166      C    B      0   9.36   400    130  ...          0   \n",
+      "1084691           1166      A    B      0   9.35   100    130  ...          0   \n",
+      "\n",
+      "         bid_ct_08  ask_ct_08  bid_px_09  ask_px_09  bid_sz_09  ask_sz_09  \\\n",
+      "1013358          0          0        NaN        NaN          0          0   \n",
+      "1013528          0          0        NaN        NaN          0          0   \n",
+      "1011185          0          0        NaN        NaN          0          0   \n",
+      "1013859          0          0        NaN        NaN          0          0   \n",
+      "1013137          0          0        NaN        NaN          0          0   \n",
+      "...            ...        ...        ...        ...        ...        ...   \n",
+      "996199           0          0        NaN        NaN          0          0   \n",
+      "1010426          0          0        NaN        NaN          0          0   \n",
+      "1007452          0          0        NaN        NaN          0          0   \n",
+      "1085682          0          0        NaN        NaN          0          0   \n",
+      "1084691          0          0        NaN        NaN          0          0   \n",
+      "\n",
+      "         bid_ct_09  ask_ct_09  symbol  \n",
+      "1013358          0          0    ASAI  \n",
+      "1013528          0          0    ASAI  \n",
+      "1011185          0          0    ASAI  \n",
+      "1013859          0          0    ASAI  \n",
+      "1013137          0          0    ASAI  \n",
+      "...            ...        ...     ...  \n",
+      "996199           0          0    RIOT  \n",
+      "1010426          0          0    RIOT  \n",
+      "1007452          0          0    RIOT  \n",
+      "1085682          0          0    ASAI  \n",
+      "1084691          0          0    ASAI  \n",
+      "\n",
+      "[288720 rows x 73 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(data)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "venv",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.9.18"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 2
+}
+
+```
+
+## High-Level Overview
+
+This is a Jupyter notebook containing code cells and markdown cells.
+
+## Detailed Walkthrough
+
+See source code above for details.
+
+## Related Files
+
+- `scipy.stats` (imported)
+
+## Performance & Security Notes
+
+No significant performance or security concerns detected in automated analysis.
+
+## How to Use
+
+See documentation above for usage details.
+
+---
+*Generated by Repository Book Generator on 2025-11-15T12:44:59.980967*

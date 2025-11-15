@@ -1,0 +1,102 @@
+=== Documentation Generation Started at 2025-11-15T12:44:59.358123 ===
+[2025-11-15T12:44:59.358216] Scanning repository...
+[2025-11-15T12:44:59.451552] Scanned 568 files
+[2025-11-15T12:44:59.451816] Generating per-file documentation...
+[2025-11-15T12:44:59.452053] Processing: launch.sh
+[2025-11-15T12:44:59.453792] Processing: uv.lock
+[2025-11-15T12:44:59.490493] Processing: tach.toml
+[2025-11-15T12:44:59.491541] Processing: setup.py
+[2025-11-15T12:44:59.492687] Processing: LICENSE
+[2025-11-15T12:44:59.493852] Processing: .gitignore
+[2025-11-15T12:44:59.495664] Processing: .python-version
+[2025-11-15T12:44:59.496778] Processing: repo_book_generator.py
+[2025-11-15T12:44:59.500784] Processing: pyproject.toml
+[2025-11-15T12:44:59.501917] Processing: Makefile
+[2025-11-15T12:44:59.503211] Processing: README.md
+[2025-11-15T12:44:59.504646] Processing: .gitattributes
+[2025-11-15T12:44:59.505484] Processing: models/__init__.py
+[2025-11-15T12:44:59.506358] Processing: models/.gitkeep
+[2025-11-15T12:44:59.507178] Processing: models/QR2/__init__.py
+[2025-11-15T12:44:59.508044] Processing: models/QR2/2A/QR_2A.py
+[2025-11-15T12:44:59.510409] Processing: models/QR2/2A/test_QR-2A.py
+[2025-11-15T12:44:59.511952] Processing: models/QR/QR-1.py
+[2025-11-15T12:44:59.514663] Processing: models/QR/modified/MBPmodified.py
+[2025-11-15T12:44:59.516947] Processing: models/QR/modified/Code_simu_strat.py
+[2025-11-15T12:44:59.523254] Processing: models/QR/modified/MBP1.py
+[2025-11-15T12:44:59.526454] Processing: models/QR/modified/Code.py
+[2025-11-15T12:44:59.529672] Processing: models/QR/modified/Data/Intens_val_qr.csv
+[2025-11-15T12:44:59.530885] Processing: models/QR1/QR-1.py
+[2025-11-15T12:44:59.533380] Processing: models/QR1/__init__.py
+[2025-11-15T12:44:59.534517] Processing: models/QR1/model_I.ipynb
+[2025-11-15T12:44:59.536117] Processing: notebooks/remote.ipynb
+[2025-11-15T12:44:59.537395] Processing: notebooks/.gitkeep
+[2025-11-15T12:44:59.538225] Processing: references/.gitkeep
+[2025-11-15T12:44:59.539045] Processing: references/file_format/bmo/bmo.md
+[2025-11-15T12:44:59.540899] Processing: references/file_format/bmo/generation.py
+[2025-11-15T12:44:59.542453] Processing: references/file_format/bmo/data.txt
+[2025-11-15T12:44:59.758028] Processing: .vscode/settings.json
+[2025-11-15T12:44:59.759343] Processing: .vscode/launch.json
+[2025-11-15T12:44:59.760411] Processing: data/Data_order_book_premiere_analyse/summary_statistics.ipynb
+[2025-11-15T12:44:59.978499] Processing: data/smash2/analyze/imbalance/imbalance.ipynb
+[2025-11-15T12:44:59.982246] Processing: data/smash2/analyze/summary statistics/description.ipynb
+[2025-11-15T12:44:59.993317] Processing: data/smash2/analyze/vizualize/vizualize.ipynb
+[2025-11-15T12:44:59.995763] Processing: data/smash2/analyze/vizualize/heatmap.py
+[2025-11-15T12:44:59.997741] Processing: data/smash2/analyze/vizualize/heatmap.ipynb
+[2025-11-15T12:45:00.430175] Processing: data/smash2/analyze/vizualize/vizualize.py
+[2025-11-15T12:45:00.432159] Processing: data/smash2/analyze/intensities/intensities.ipynb
+[2025-11-15T12:45:00.434396] Processing: data/smash2/data/download/DBEQ-20241008-TX6EVQRQXS/symbology.json
+[2025-11-15T12:45:00.436179] Processing: data/smash2/data/download/DBEQ-20241008-TX6EVQRQXS/condition.json
+[2025-11-15T12:45:00.438025] Processing: data/smash2/data/download/DBEQ-20241008-TX6EVQRQXS/metadata.json
+[2025-11-15T12:45:00.439394] Processing: data/smash2/data/download/DBEQ-20241008-TX6EVQRQXS/manifest.json
+[2025-11-15T12:45:00.444830] Processing: data/smash2/scripts/to_csv.py
+[2025-11-15T12:45:00.446620] Processing: data/smash2/scripts/unzip.py
+[2025-11-15T12:45:00.448207] Processing: data/deprecated/smash_download.py
+[2025-11-15T12:45:00.449979] Processing: data/deprecated/vizualization.py
+[2025-11-15T12:45:00.451882] Processing: data/deprecated/script.py
+[2025-11-15T12:45:00.453420] Processing: data/deprecated/smash_visualize.py
+[2025-11-15T12:45:00.454485] Processing: data/MBO-10 analyse/Notebooks/Analysembo.ipynb
+[2025-11-15T12:45:00.458524] Processing: data/smash3/analyze/likelihood/poisson.py
+[2025-11-15T12:45:00.460336] Processing: data/smash3/analyze/imbalance/imbalance.ipynb
+[2025-11-15T12:45:00.465732] Processing: data/smash3/analyze/summary statistics/description.ipynb
+[2025-11-15T12:45:00.477021] Processing: data/smash3/analyze/vizualize/vizualize.ipynb
+[2025-11-15T12:45:00.480412] Processing: data/smash3/analyze/vizualize/heatmap.py
+[2025-11-15T12:45:00.483179] Processing: data/smash3/analyze/vizualize/heatmap.ipynb
+[2025-11-15T12:45:00.485570] Processing: data/smash3/analyze/vizualize/vizualize.py
+[2025-11-15T12:45:00.487165] Processing: data/smash3/analyze/intensities/intensities.ipynb
+[2025-11-15T12:45:00.489209] Processing: data/smash3/scripts/to_csv.py
+[2025-11-15T12:45:00.490607] Processing: data/smash3/scripts/unzip.py
+[2025-11-15T12:45:00.492008] Processing: data/smash/orderbook data level 1/DBEQ-20240924-WMXF48CXBP/symbology.json
+[2025-11-15T12:45:00.493741] Processing: data/smash/orderbook data level 1/DBEQ-20240924-WMXF48CXBP/condition.json
+[2025-11-15T12:45:00.495450] Processing: data/smash/orderbook data level 1/DBEQ-20240924-WMXF48CXBP/metadata.json
+[2025-11-15T12:45:00.496724] Processing: data/smash/orderbook data level 1/DBEQ-20240924-WMXF48CXBP/manifest.json
+[2025-11-15T12:45:00.500334] Processing: data/smash/orderbook data level 1/DBEQ-20240924-QA9WT8Y3V9/symbology.json
+[2025-11-15T12:45:00.501759] Processing: data/smash/orderbook data level 1/DBEQ-20240924-QA9WT8Y3V9/condition.json
+[2025-11-15T12:45:00.503640] Processing: data/smash/orderbook data level 1/DBEQ-20240924-QA9WT8Y3V9/metadata.json
+[2025-11-15T12:45:00.504970] Processing: data/smash/orderbook data level 1/DBEQ-20240924-QA9WT8Y3V9/manifest.json
+[2025-11-15T12:45:00.508472] Processing: data/smash/orderbook data level 1/scripts/Affichage_données_TBBO_et_trade_26_juin.ipynb
+[2025-11-15T12:45:00.629869] Processing: data/smash/orderbook data level 1/scripts/unzip_vizualize.py
+[2025-11-15T12:45:00.631999] Processing: data/smash/orderbook data level 1/scripts/unzip_vizualize.ipynb
+[2025-11-15T12:45:00.712572] Processing: data/smash/orderbook data level 1/scripts/Conversion_data_to_csv.ipynb
+[2025-11-15T12:45:00.715435] Processing: data/smash/orderbook data level 1/scripts/data_Trade/symbology.json
+[2025-11-15T12:45:00.717096] Processing: data/smash/orderbook data level 1/scripts/data_Trade/metadata.json
+[2025-11-15T12:45:00.719275] Processing: data/smash/orderbook data level 1/scripts/data_TBBO/symbology.json
+[2025-11-15T12:45:00.720678] Processing: data/smash/orderbook data level 1/scripts/data_TBBO/metadata.json
+[2025-11-15T12:45:00.722240] Processing: data/smash/orderbook data level 1/scripts/data/symbology.json
+[2025-11-15T12:45:00.723810] Processing: data/smash/orderbook data level 1/scripts/data/metadata.json
+[2025-11-15T12:45:00.725272] Processing: data/smash/orderbook data level 1/scripts/data_status/symbology.json
+[2025-11-15T12:45:00.726814] Processing: data/smash/orderbook data level 1/scripts/data_status/metadata.json
+[2025-11-15T12:45:00.728306] Processing: data/smash/orderbook data level 1/DBEQ-20240924-4468SLPNAT/symbology.json
+[2025-11-15T12:45:00.729634] Processing: data/smash/orderbook data level 1/DBEQ-20240924-4468SLPNAT/condition.json
+[2025-11-15T12:45:00.731310] Processing: data/smash/orderbook data level 1/DBEQ-20240924-4468SLPNAT/metadata.json
+[2025-11-15T12:45:00.732673] Processing: data/smash/orderbook data level 1/DBEQ-20240924-4468SLPNAT/manifest.json
+[2025-11-15T12:45:00.736333] Processing: former/.gitkeep
+[2025-11-15T12:45:00.737318] Processing: former/qr/Code_simu_strat.py
+[2025-11-15T12:45:00.743163] Processing: former/qr/Code.py
+[2025-11-15T12:45:00.746301] Processing: former/qr/Data/Intens_val_qr.csv
+[2025-11-15T12:45:00.747378] Processing: hft_qr_rl.egg-info/requires.txt
+[2025-11-15T12:45:00.748338] Processing: hft_qr_rl.egg-info/PKG-INFO
+[2025-11-15T12:45:00.749921] Processing: hft_qr_rl.egg-info/dependency_links.txt
+[2025-11-15T12:45:00.750774] Processing: hft_qr_rl.egg-info/SOURCES.txt
+[2025-11-15T12:45:00.751684] Processing: hft_qr_rl.egg-info/top_level.txt
+[2025-11-15T12:45:00.752624] Processing: tests/test_env.py
+[2025-11-15T12:45:00.753976] Processing: reports/.gitkeep
